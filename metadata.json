@@ -1,0 +1,6 @@
+{
+  "name": "CardFrame",
+  "description": "Universal SD card and local folder photo slideshow player designed to work across all versions of Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

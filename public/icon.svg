@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CardFrame">
+  <rect width="512" height="512" rx="108" fill="#0A0A0B" />
+  <rect x="76" y="106" width="360" height="300" rx="28" fill="#17171B" stroke="#2D2D34" stroke-width="10" />
+  <path d="M126 356 L220 228 L294 316 L342 260 L388 356 Z" fill="#D99B26" />
+  <circle cx="176" cy="186" r="24" fill="#F4F4F5" />
+</svg>

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --accent: #D99B26;
+    --accent-hover: #C4891C;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  img {
+    image-orientation: from-image;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes kenBurnsA {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes kenBurnsB {
+  0% {
+    transform: scale(1.08) translate3d(1.5%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(-0.5%, 0.5%, 0);
+  }
+}
+
+@keyframes slideProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(4%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zoomFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes crossFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-ken-burns-a {
+  animation: kenBurnsA var(--slide-duration, 6s) linear both;
+}
+
+.animate-ken-burns-b {
+  animation: kenBurnsB var(--slide-duration, 6s) linear both;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress var(--slide-duration, 6s) linear both;
+}
+
+.animate-transition-fade {
+  animation: crossFadeIn 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-transition-slide-next {
+  animation: slideInFromRight 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-transition-slide-prev {
+  animation: slideInFromLeft 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-transition-zoom {
+  animation: zoomFadeIn 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns-a,
+  .animate-ken-burns-b,
+  .animate-transition-slide-next,
+  .animate-transition-slide-prev,
+  .animate-transition-zoom {
+    animation: none !important;
+  }
+}
+
+/* Safe area padding helpers for notched Android screens */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
